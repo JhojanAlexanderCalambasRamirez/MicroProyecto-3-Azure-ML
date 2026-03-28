@@ -1,0 +1,30 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+
+display_name: triage-ti-training
+description: Entrenamiento clasificador de triage TI con DeiT-Tiny + SVM
+
+compute: azureml:cpu-cluster
+
+code: ..
+
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04
+
+command: >-
+  pip install "numpy<2.0" torch==2.2.2 torchvision==0.17.2 transformers==4.40.0
+  scikit-learn pillow joblib mlflow azureml-mlflow &&
+  python scripts/train_aml.py
+  --data-path ${{inputs.dataset}}
+  --output-path ${{outputs.model}}
+
+inputs:
+  dataset:
+    type: uri_folder
+    path: azureml:triage-dataset:2
+
+outputs:
+  model:
+    type: uri_folder
+    mode: rw_mount
+
+experiment_name: triage-soporte-ti

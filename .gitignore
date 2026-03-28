@@ -270,3 +270,16 @@ models/embeddings_cache.npz
 
 ### MLflow ###
 mlruns/
+
+### Azure job logs ###
+job-logs/
+job-logs2/
+job-logs3/
+job-logs4/
+job-logs5/
+
+### Azure ML local output ###
+models-aml/
+
+### macOS ###
+.DS_Store
